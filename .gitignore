@@ -1,0 +1,54 @@
+# Node modules
+node_modules/
+
+# Cypress cache + artifacts
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+cypress/reports/
+
+# Cypress binary cache
+# (prevents huge folders from being committed)
+~/.cache/Cypress/
+CypressCache/
+.cache/
+Cypress/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+cypress.env.json
+.env
+.env.*
+*.local
+
+# Editor + OS junk files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+tmp/
+temp/
+
+# TypeScript output (if using)
+*.tsbuildinfo
+
+# Coverage (if using @cypress/code-coverage)
+coverage/
+.nyc_output/
+
+# IDE folders
+.vscode/
+.idea/
+
+# Misc
+package-lock.json
+yarn.lock
+
+/out

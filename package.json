@@ -1,0 +1,41 @@
+{
+  "name": "ew-automation-test",
+  "version": "1.0.0",
+  "description": "Automation tests for EventWise",
+  "main": "index.js",
+  "scripts": {
+    "test": "test",
+    "cypress": "npx cypress",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run"
+  },
+  "author": "",
+  "license": "ISC",
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "src/step-definitions/**/*.{js,ts}",
+    "html": {
+      "enabled": true,
+      "output": "out/reports/report.html"
+    },
+    "messages": {
+      "enabled": true,
+      "output": "out/messages.ndjson"
+    }
+  },
+  "dependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "19.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "2.2.0",
+    "cypress-iframe": "1.0.1",
+    "cypress-real-events": "1.11.0",
+    "dayjs": "1.11.9",
+    "dotenv": "16.3.1",
+    "typescript": "5.1.6"
+  },
+  "devDependencies": {
+    "@4tw/cypress-drag-drop": "^2.2.4",
+    "@esbuild-plugins/node-modules-polyfill": "^0.2.2",
+    "@types/node": "^20.4.2",
+    "cy-verify-downloads": "^0.2.6",
+    "cypress": "^13.7.1"
+  }
+}

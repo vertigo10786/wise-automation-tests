@@ -1,0 +1,379 @@
+Feature: Validate event waitinglist: Manual payment - Simple - Nominative
+    Background: Access to EventWise app
+        Given I visit Eventwise website
+        And I login with a manager account 'manageruser1@cypress.eventwise'
+
+    Scenario: Validate Admin User Company can able to create Manager - Simple - Nominative - Manual Waitinglist - No Pay event
+        When I click on event button on the right menu
+        And I click on Add Event button
+        Then I will be navigated to the page with url contains 'create'
+        When I select Onsite event type
+        And I click on next button on type of event form
+        Then I navigate to General Form
+        And I check "en" language checkbox
+        And I uncheck "fr" language checkbox
+        When I input on the General information fields with below information
+            | name                                                        | description  | address        | startDate | startTime | endDate | endTime |
+            | Manager - Simple - Nominative - Manual Waitinglist - No Pay | Waiting List | Han Thuyen, DN | 1         | 8         | 5       | 10      |
+        And I select 'Forum' on Type dropdown
+        And I select 'AdminCategories' on categories dropdown
+        And I select 'Group A' group
+        And I check on Event Public checkbox
+        And I click on Next Step Button
+        Then I navigate to Guest Form
+        And I should see required field visibile
+        When I input '5' on Nunber of Place Input
+        And I input '3' on Max companions per guest input
+        And I check on Acitve the waiting list checkbox
+        And I click the 'Manual' Button on the toogle
+        And I check on Enabe support of nominative companions checkbox
+        And I check on Allow guests to modify their registration checkbox
+        And I click on next step button on guest and companions form
+        Then I navigate to Minisite Form
+        When I active minisite simple mode
+        And I click on Next button on Minisite form
+        Then I navigate to Option Form
+        When I input on contact information form with below field
+            | firstName | lastName        | email                       |
+            | Eventwise | Automation Test | eventwisetest@eventwise.com |
+        And I click on the Next button on contact information form
+        Then I navigate to Summary Form
+        When I click on create new event Button
+        Then I will be navigated to the page with url contains 'event'
+        And I see a new event with name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" is created
+        When I click on mini-site item on left sidebar menu
+        Then I will be navigated to the page with url contains 'subscribeForm'
+        When I check on I acknowledge checkbox
+        And I click on confirm button on confirm modal
+        And I click on layout Tab
+        And I add layout with dynamic content
+        And I click on Save Button on Subscribe Form page
+        Then 'Modifications saved' Message is displayed
+        When I click on form Tab
+        And I click on Companion Form Tab
+        And I click on Save Button on Subscribe Form page
+        Then 'Modifications saved' Message is displayed
+        When I click on Guest Form Tab
+        And I click on Save Button on Subscribe Form page
+        Then 'Modifications saved' Message is displayed
+        When I click on Edit Setting Button on subscribe form
+        And I check on alow Modification of standard fields checkbox
+        And I input 'The guest limit has been reached' on Message - Event fully booked input
+        And I click on Save Button on Subscribe Form page
+        Then 'Modifications saved' Message is displayed
+        When I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on import button
+        And I upload file 'cypress/fixture/GuestManagerCompanion.xlsx'
+        Then I will be navigated to the page with url contains 'guest'
+        When I drag firstname field to firstname collumn
+        And I drag lastname field to lastname collumn
+        And I drag email field to E-Mail Address collumn
+        And I drag language field to language collumn
+        And I drag company field to company collumn
+        And I click on Confirm the importation button
+        Then I will be navigated to the page with url contains 'guest'
+
+    Scenario: Validate register guest
+        When I click on event button on the right menu
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+1@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+1@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I input on companion field with below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist1@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+2@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+2@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I input on companion field with below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+3@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+3@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I input on companion field with below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist3@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then 'Registration on the waiting list' notification message is visible
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        And I should see the waiting list checkbox where guest email 'waitngList+3@cypress.eventwise' and companion email 'waitinglist3@cypress.eventwise' is checked and have value '1'
+        And The waitinglist checkbox where guest email 'waitngList+3@cypress.eventwise' and companion email 'waitinglist3@cypress.eventwise' is disabled
+        When I click on action button where guest email 'waitngList+4@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+4@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on validate button on register form
+        Then I should see a complete message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+5@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+5@cypress.eventwise'
+        When I click on Plus button
+        And I input on companion field with below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist5@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then 'Registration on the waiting list' notification message is visible
+
+        When I visit Eventwise website
+        And I click on edit button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay"
+        And I select Onsite event type
+        And I click on next button on type of event form
+        Then I navigate to General Form
+        When I click on Next Step Button
+        Then I navigate to Guest Form
+        And I should see the waiting list checkbox is disabled
+
+    Scenario: Validate modify guest
+        When I click on event button on the right menu
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+1@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+1@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I click on second companion button
+        And I input on second companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist1@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then 'The guest limit has been reached' Message is displayed
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+4@cypress.eventwise'
+        And I click on delete button on Guest Action menu where guest email 'waitngList+4@cypress.eventwise'
+        Then The Guest with email 'waitngList+4@cypress.eventwise' not exist on guest table
+        When I click on action button where guest email 'waitngList+1@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+1@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I click on second companion button
+        And I input on second companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist1@cypress.eventwise | OWT     |
+        And I click on Plus button
+        And I click on third companion button
+        And I input on third companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist1@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then 'The guest limit has been reached' Message is displayed
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+1@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+1@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I click on second companion button
+        And I input on second companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist1@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+
+    Scenario: Validate Declined guest
+        When I click on event button on the right menu
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I check on declined checkbox where guest email 'waitngList+1@cypress.eventwise'
+        And I click on confirm button on confirm modal
+        Then I should see the Declined checkbox is checked where guest email 'waitngList+1@cypress.eventwise'
+        When I check on subscribe checkbox where guest email 'waitngList+3@cypress.eventwise'
+        And I click on confirm button on confirm modal
+        And I should see the Subscribed checkbox is checked where guest email 'waitngList+3@cypress.eventwise'
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+2@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+2@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I click on second companion button
+        And I input on second companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on Plus button
+        And I click on third companion button
+        And I input on third companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then 'The guest limit has been reached' Message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+2@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+2@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I click on second companion button
+        And I input on second companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+2@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+2@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I click on third companion button
+        And I input on third companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then 'The guest limit has been reached' Message is displayed
+
+    Scenario: Validate Delete guest
+        When I click on event button on the right menu
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+2@cypress.eventwise'
+        And I click on delete button on Guest Action menu where guest email 'waitngList+2@cypress.eventwise'
+        Then The Guest with email 'waitngList+2@cypress.eventwise' not exist on guest table
+        When I check on subscribe checkbox where guest email 'waitngList+5@cypress.eventwise'
+        And I click on confirm button on confirm modal
+        And I should see the Subscribed checkbox is checked where guest email 'waitngList+5@cypress.eventwise'
+
+        When I click on action button where guest email 'waitngList+3@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+3@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I click on second companion button
+        And I input on second companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on Plus button
+        And I click on third companion button
+        And I input on third companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then 'The guest limit has been reached' Message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+3@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+3@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I click on second companion button
+        And I input on second companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+3@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+3@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I click on third companion button
+        And I input on third companion field wit below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then 'The guest limit has been reached' Message is displayed
+
+    Scenario: Validate Descrease/Inscrease the number of place
+        When I click on event button on the right menu
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+6@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+6@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I input on companion field with below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist6@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then 'Registration on the waiting list' notification message is visible
+        When I visit Eventwise website
+        And I click on Open button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        And I should see the waiting list checkbox where guest email 'waitngList+6@cypress.eventwise' and companion email 'waitinglist6@cypress.eventwise' is checked and have value '1'
+        And The waitinglist checkbox where guest email 'waitngList+6@cypress.eventwise' and companion email 'waitinglist6@cypress.eventwise' is disabled
+        When I click on event button on the right menu
+        And I click on edit button where event name "Manager - Simple - Nominative - Manual Waitinglist - No Pay"
+        And I select Onsite event type
+        And I click on next button on type of event form
+        Then I navigate to General Form
+        When I click on Next Step Button
+        Then I navigate to Guest Form
+        When I input '3' on Nunber of Place Input
+        And I click on next step button on guest and companions form
+        Then I navigate to Minisite Form
+        When I click on Next button on Minisite form
+        Then I navigate to Option Form
+        When I click on the Next button on contact information form
+        Then I navigate to Summary Form
+        When I click on create new event Button
+        Then 'The number of places needs to be greater than or equal to the number being subscribed' Message is displayed
+        When I click on Back button
+        Then I navigate to Option Form
+        When I click on Back button
+        Then I navigate to Minisite Form
+        When I click on Back button
+        Then I navigate to Guest Form
+        When I input '7' on Nunber of Place Input
+        And I click on next step button on guest and companions form
+        Then I navigate to Minisite Form
+        When I click on Next button on Minisite form
+        Then I navigate to Option Form
+        When I click on the Next button on contact information form
+        Then I navigate to Summary Form
+        When I click on create new event Button
+        Then I will be navigated to the page with url contains 'event'
+        When I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I check on subscribe checkbox where guest email 'waitngList+6@cypress.eventwise'
+        And I click on confirm button on confirm modal
+        And I should see the Subscribed checkbox is checked where guest email 'waitngList+6@cypress.eventwise'

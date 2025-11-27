@@ -1,0 +1,190 @@
+Feature: Verify event waiting list : Approval - Simple - No Nominative
+    Background: Access to EventWise app
+        Given I visit Eventwise website
+        And I login with a property admin account 'adminCompany@cypress.eventwise'
+
+    Scenario: Validate Admin User Company can able to create event
+        When I click on event button on the right menu
+        And I click on Add Event button
+        Then I will be navigated to the page with url contains 'create'
+        When I select Onsite event type
+        And I click on next button on type of event form
+        Then I navigate to General Form
+        When I check "en" language checkbox
+        And I uncheck "fr" language checkbox
+        And I input on the General information fields with below information
+            | name                                                           | description  | address        | startDate | startTime | endDate | endTime |
+            | Workflow - Automatic - Approval Workflow - Simple - Nominative | Waiting List | Han Thuyen, DN | 1         | 8         | 5       | 10      |
+        And I select 'Forum' on Type dropdown
+        And I select 'AdminCategories' on categories dropdown
+        And I select 'Group A' group
+        And I click on Next Step Button
+        Then I navigate to Guest Form
+        When I input '5' on Nunber of Place Input
+        And I input '3' on Max companions per guest input
+        And I check on Enabe support of nominative companions checkbox
+        And I check on Allow guests to modify their registration checkbox
+        And I check on Workflow Approval checkbox
+        And I check on Notification Manager checkbox
+        And I click on next step button on guest and companions form
+        Then I navigate to Minisite Form
+        When I click on Next button on Minisite form
+        Then I navigate to Option Form
+        When I input on contact information form with below field
+            | firstName | lastName        | email                       |
+            | Eventwise | Automation Test | eventwisetest@eventwise.com |
+        And I click on the Next button on contact information form
+        Then I navigate to Summary Form
+        When I click on create new event Button
+        Then I will be navigated to the page with url contains 'event'
+        And I see a new event with name "Workflow - Automatic - Approval Workflow - Simple - Nominative" is created
+        And I click on mini-site item on left sidebar menu
+        Then I will be navigated to the page with url contains 'subscribeForm'
+        When I check on I acknowledge checkbox
+        And I click on confirm button on confirm modal
+        And I click on layout Tab
+        And I add layout with dynamic content
+        And I click on Save Button on Subscribe Form page
+        Then 'Modifications saved' Message is displayed
+        When I click on form Tab
+        When I click on Edit Setting Button on subscribe form
+        And I check on alow Modification of standard fields checkbox
+        And I input 'The guest limit has been reached' on Message - Event fully booked input
+        And I click on Save Button on Subscribe Form page
+        Then 'Modifications saved' Message is displayed
+
+        When I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on import button
+        And I upload file 'cypress/fixture/GuestWorkflow.xlsx'
+        Then I will be navigated to the page with url contains 'guest'
+        When I drag firstname field to firstname collumn
+        And I drag lastname field to lastname collumn
+        And I drag email field to E-Mail Address collumn
+        And I drag language field to language collumn
+        And I drag company field to company collumn
+        And I drag manager field to manager collumn
+        And I drag main_guest field to main guest collumn
+        And I click on Confirm the importation button
+        Then I will be navigated to the page with url contains 'guest'
+
+    Scenario: Validate register guest
+        When I click on event button on the right menu
+        And I click on Open button where event name "Workflow - Automatic - Approval Workflow - Simple - Nominative" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+1@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+1@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I input on companion field with below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist1@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Workflow - Automatic - Approval Workflow - Simple - Nominative" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+2@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+2@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I input on companion field with below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Workflow - Automatic - Approval Workflow - Simple - Nominative" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+3@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+3@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        When I click on Plus button
+        And I input on companion field with below information
+            | firstName   | lastName | email                          | company |
+            | waitingList | Test     | waitinglist2@cypress.eventwise | OWT     |
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Workflow - Automatic - Approval Workflow - Simple - Nominative" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+4@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+4@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Workflow - Automatic - Approval Workflow - Simple - Nominative" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+5@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+5@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+
+        When I visit Eventwise website
+        And I click on Open button where event name "Workflow - Automatic - Approval Workflow - Simple - Nominative" on event list
+        And I click on Guest and Companions item on left sidebar menu
+        Then I will be navigated to the page with url contains 'guest'
+        When I click on action button where guest email 'waitngList+6@cypress.eventwise'
+        And I click on access subcribe form button on Guest Action menu where guest email 'waitngList+6@cypress.eventwise'
+        Then I will be navigated to the page with url contains 'subscribe'
+        And I click on validate button on register form
+        Then I should see a complete message is displayed
+        When I visit Eventwise website
+        And I click on Account item on right menu
+        And I click on the Log out button
+        And I login with a member account 'controlleruser1@cypress.eventwise'
+        And I click on event button on the right menu
+        And I click on Open button where event name "Workflow - Automatic - Approval Workflow - Simple - Nominative" on event list
+        And I click on Workflow Approval item in left sidebar menu
+        When I click on Approval button where guest with email 'waitngList+1@cypress.eventwise'
+        Then I should see a the guest with email 'waitngList+1@cypress.eventwise' is not exist on the approval workflow list
+        When I click on Approval button where guest with email 'waitngList+3@cypress.eventwise'
+        Then I should see a the guest with email 'waitngList+3@cypress.eventwise' is not exist on the approval workflow list
+        When I click on Declined button where guest with email 'waitngList+2@cypress.eventwise'
+        And I click on Declined button on warning modal where email 'waitngList+2@cypress.eventwise'
+        Then I should see a the guest with email 'waitngList+2@cypress.eventwise' is not exist on the approval workflow list
+        And I click on Approved All button
+        Then I should see a the guest with email 'waitngList+4@cypress.eventwise' is not exist on the approval workflow list
+        And 'The guests limit has been reached for this event' Message is displayed
+
+        When I click on Account item on right menu
+        And I click on the Log out button
+        And I login with a property admin account 'adminCompany@cypress.eventwise'
+        And I click on event button on the right menu
+        And I click on edit button where event name "Workflow - Automatic - Approval Workflow - Simple - Nominative"
+        And I select Onsite event type
+        And I click on next button on type of event form
+        Then I navigate to General Form
+        When I click on Next Step Button
+        Then I navigate to Guest Form
+        When I check on Acitve the waiting list checkbox
+        And I click on next step button on guest and companions form
+        Then I navigate to Minisite Form
+        When I click on Next button on Minisite form
+        Then I navigate to Option Form
+        When I click on the Next button on contact information form
+        Then I navigate to Summary Form
+        When I click on create new event Button
+        Then I will be navigated to the page with url contains 'event'
+
+        When I click on Account item on right menu
+        And I click on the Log out button
+        Then I will be navigated to login page
+        When I login with a manager account 'controlleruser1@cypress.eventwise'
+        And I click on event button on the right menu
+        And I click on Open button where event name "Workflow - Automatic - Approval Workflow - Simple - Nominative" on event list
+        And I click on Workflow Approval item in left sidebar menu
+        Then I will be navigated to the page with url contains 'workflow_approval'
+        When I click Approval All to waitinglist button
+        Then 'The approval process is complete' Message is displayed

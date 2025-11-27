@@ -1,0 +1,17 @@
+{
+  "include": [
+    "**/*.js",
+    "**/*.ts",
+  ],
+  "compilerOptions": {
+    "baseUrl": "",
+    "esModuleInterop": true,
+    "sourceMap": false,
+    "types": [
+      "cypress",
+      "node",
+      "cy-verify-downloads",
+      "@4tw/cypress-drag-drop"
+    ]
+  }
+}
